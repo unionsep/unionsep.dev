@@ -1,0 +1,32 @@
+{{- $url := .Get "url" -}}
+{{- $oembedURL := printf "https://speakerdeck.com/oembed.json?url=%s" (urlquery $url) -}}
+
+{{- with try (resources.GetRemote $oembedURL) -}}
+  {{- with .Err -}}
+    {{- errorf "Speaker Deck oEmbedの取得に失敗しました: %s" . -}}
+  {{- else with .Value -}}
+    {{- $data := .Content | transform.Unmarshal -}}
+    {{- $src := replaceRE `.*src="(//speakerdeck\.com/player/[^"]+|https://speakerdeck\.com/player/[^"]+)".*` `$1` $data.html -}}
+    {{- $src = strings.TrimSpace $src -}}
+
+    {{- if hasPrefix $src "//" -}}
+      {{- $src = printf "https:%s" $src -}}
+    {{- end -}}
+
+    {{- if hasPrefix $src "https://speakerdeck.com/player/" -}}
+      <div class="speakerdeck">
+        <iframe
+          src="{{ $src }}"
+          width="710"
+          height="399"
+          style="width: 100%; aspect-ratio: 710 / 399; border: 0;"
+          frameborder="0"
+          allowtransparency="true"
+          allowfullscreen>
+        </iframe>
+      </div>
+    {{- else -}}
+      {{- errorf "Speaker Deckのplayer URLを取得できませんでした: %s" $data.html -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

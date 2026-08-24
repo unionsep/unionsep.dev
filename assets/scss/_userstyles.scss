@@ -69,3 +69,73 @@
   width: 32px;
   height: 32px;
 }
+
+.amazon-card {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+
+  border: 1px solid currentColor;
+  border-radius: 4px;
+
+  opacity: 0.9;
+}
+
+.content img.amazon-card__image {
+  display: block;
+
+  width: 120px;
+  height: 140px;
+  max-width: none;
+
+  margin: 0;
+
+  object-fit: contain;
+}
+
+.amazon-card__body {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.amazon-card__title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.5;
+
+  text-decoration: none;
+}
+
+.amazon-card__author,
+.amazon-card__publisher {
+  margin-top: 0.2rem;
+
+  font-size: 0.85rem;
+  line-height: 1.4;
+
+  opacity: 0.7;
+}
+
+.amazon-card__amazon-link {
+  display: inline-block;
+
+  margin-top: 0.75rem;
+  padding: 0.35rem 0.75rem;
+
+  border: 1px solid currentColor;
+  border-radius: 4px;
+
+  color: inherit;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-decoration: none;
+
+  transition: opacity 0.2s ease;
+}

@@ -1,0 +1,104 @@
+{{- $asin := .Get "asin" | strings.TrimSpace -}}
+{{- $title := .Get "title" | strings.TrimSpace -}}
+{{- $author := .Get "author" | strings.TrimSpace -}}
+{{- $publisher := .Get "publisher" | strings.TrimSpace -}}
+{{- $position := .Position -}}
+
+{{- if not $asin -}}
+  {{- errorf "asin shortcode: ASIN is required (%s)" $position -}}
+{{- end -}}
+
+{{- if not (findRE `^[A-Z0-9]{10}$` $asin) -}}
+  {{- errorf "asin shortcode: invalid ASIN %q (%s)" $asin $position -}}
+{{- end -}}
+
+{{- if not $title -}}
+  {{- errorf "asin shortcode: title is required (%s)" $position -}}
+{{- end -}}
+
+{{- $store := .Get "store" | default "www.amazon.co.jp" -}}
+{{- $url := printf "https://%s/dp/%s" $store $asin -}}
+{{- $imageURL := printf "https://images-na.ssl-images-amazon.com/images/P/%s.09.LZZZZZZZ.jpg" $asin -}}
+
+{{- with try (resources.GetRemote $imageURL) -}}
+  {{- with .Err -}}
+    {{- warnf "Failed to fetch Amazon image for ASIN %s: %s" $asin . -}}
+  {{- else with .Value -}}
+    <div class="amazon-card">
+        <img
+          class="amazon-card__image"
+          src="{{ .RelPermalink }}"
+          width="{{ .Width }}"
+          height="{{ .Height }}"
+          alt="{{ $title }}"
+          loading="lazy"
+        >
+
+      <div class="amazon-card__body">
+        <a
+          class="amazon-card__title"
+          href="{{ $url }}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ $title }}
+        </a>
+
+        {{- if $author }}
+          <div class="amazon-card__author">
+            {{ $author }}
+          </div>
+        {{- end }}
+
+        {{- if $publisher }}
+          <div class="amazon-card__publisher">
+            {{ $publisher }}
+          </div>
+        {{- end }}
+
+        <a
+          class="amazon-card__amazon-link"
+          href="{{ $url }}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Amazonで見る
+        </a>
+      </div>
+    </div>
+  {{- end -}}
+{{- else -}}
+  <div class="amazon-card">
+    <div class="amazon-card__body">
+      <a
+        class="amazon-card__title"
+        href="{{ $url }}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {{ $title }}
+      </a>
+
+      {{- if $author }}
+        <div class="amazon-card__author">
+          {{ $author }}
+        </div>
+      {{- end }}
+
+      {{- if $publisher }}
+        <div class="amazon-card__publisher">
+          {{ $publisher }}
+        </div>
+      {{- end }}
+
+      <a
+        class="amazon-card__amazon-link"
+        href="{{ $url }}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Amazonで見る
+      </a>
+    </div>
+  </div>
+{{- end -}}
