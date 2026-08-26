@@ -1,4 +1,6 @@
 {{- $url := .Get "url" -}}
+{{- $page := .Get "page" | default "1" | strings.TrimSpace -}}
+
 {{- $oembedURL := printf "https://speakerdeck.com/oembed.json?url=%s" (urlquery $url) -}}
 
 {{- with try (resources.GetRemote $oembedURL) -}}
@@ -14,6 +16,8 @@
     {{- end -}}
 
     {{- if hasPrefix $src "https://speakerdeck.com/player/" -}}
+      {{- $src = printf "%s?slide=%s" $src $page -}}
+
       <div class="speakerdeck">
         <iframe
           src="{{ $src }}"
