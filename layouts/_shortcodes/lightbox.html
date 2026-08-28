@@ -1,0 +1,28 @@
+{{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" | default "" -}}
+{{- $title := .Get "title" | default "" -}}
+{{- $caption := .Get "caption" | default "" -}}
+
+{{- $galleryId := printf "lightbox-%s" (substr (md5 $src) 0 8) -}}
+
+<div class="image-gallery image-gallery--single-lightbox"
+     id="{{ $galleryId }}"
+     data-gallery-id="{{ $galleryId }}"
+     role="region"
+     aria-label="Image lightbox">
+
+    <figure data-fullsrc="{{ $src }}">
+        <img src="{{ $src }}"
+             alt="{{ $alt }}"
+             loading="lazy"
+             decoding="async">
+
+        {{- if or $title $caption -}}
+        <figcaption>
+            {{- with $title }}<h4>{{ . }}</h4>{{ end -}}
+            {{- with $caption }}<p>{{ . }}</p>{{ end -}}
+        </figcaption>
+        {{- end -}}
+    </figure>
+
+</div>

@@ -1,3 +1,10 @@
 <footer class="footer" style="text-align: center; font-size: 0.9em; margin-top: 2rem;">
     <p>© {{ now.Format "2006" }} unionsep</p>
 </footer>
+
+{{- if .HasShortcode "lightbox" -}}
+    {{- $lightboxJS := resources.Get "js/gallery.js" | minify | fingerprint -}}
+    <script defer src="{{ $lightboxJS.RelPermalink }}"
+        {{ printf "integrity=%q" $lightboxJS.Data.Integrity | safeHTMLAttr }}
+        crossorigin="anonymous"></script>
+{{- end -}}

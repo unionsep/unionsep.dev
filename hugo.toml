@@ -41,6 +41,11 @@ theme = "hermit-v2"
     NumDateShort = "2006-01-02"
     NumDateLong = "2006-01-02 15:04 -0700"
 
+  [params.gallery]
+    enable = true
+    thumbnail = "300"
+    layout = "grid"
+
 [menu]
 
   [[menu.main]]
