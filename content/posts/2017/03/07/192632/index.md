@@ -8,7 +8,7 @@ tags:
   - mysql
 ---
 
-{{< cite url="http://unionsep.hatenablog.com/entry/2017/02/07/114941" >}}
+{{< cite url="http://unionsep.dev/posts/2017/02/07/114941" >}}
 
 先月、mysqlの `into outfile` でレコードをCSVファイルにサクッと取ってた記事を書きました  
 で、これは知ってるんだけど、今回はこれじゃダメなんだよな〜ってときに、どうしていたか思い出したので、記事書く気になりました  

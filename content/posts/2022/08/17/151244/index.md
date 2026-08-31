@@ -57,7 +57,7 @@ Hit:1 http://ap-northeast-1.ec2.archive.ubuntu.com/ubuntu focal InRelease
 
 - **時間合わせる**  
 過去に記事にしたけど、とっちらかっるのが嫌なのでリンクと内容書いとく
-{{< cite url="https://unionsep.hatenablog.com/entry/2020/07/09/130307" >}}
+{{< cite url="https://unionsep.dev/posts/2020/07/09/130307" >}}
 
 ```shell
 # timedatectl

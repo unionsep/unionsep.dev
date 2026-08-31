@@ -8,12 +8,12 @@ tags:
   - Debian
 ---
 
-{{< cite url="https://unionsep.hatenablog.com/entry/2020/07/09/130307" >}}
+{{< cite url="https://unionsep.dev/posts/2020/07/09/130307" >}}
 
 前にDebianのLocal timeをJSTに変えたんですが、そういえば、言語設定が英語のままだな〜と思ってました。
 Amazon Linuxで言語設定変えたけど、これ、言語設定と共にやっといてもええかな〜と思ったんで、メモします。
 
-{{< cite url="https://unionsep.hatenablog.com/entry/2020/07/09/130612" >}}
+{{< cite url="https://unionsep.dev/posts/2020/07/09/130612" >}}
 
 OSは `Debian 10`
 ```shell
