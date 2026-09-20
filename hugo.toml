@@ -28,6 +28,9 @@ theme = "hermit-v2"
     name = "x"
     url = "https://x.com/unionSep"
   [[params.socialLinks]]
+    name = "speakerdeck"
+    url = "https://speakerdeck.com/unionsep"
+  [[params.socialLinks]]
     name = "email"
     url = "mailto:union.septem@gmail.com"
 
