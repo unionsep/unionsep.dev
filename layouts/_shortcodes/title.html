@@ -5,25 +5,17 @@
   {{- errorf "title shortcode: url is required (%s)" $position -}}
 {{- end -}}
 
-{{/* 取得できなかった場合はURLを表示する */}}
-{{- $title := $url -}}
-{{- $options := dict "timeout" "10s" -}}
-
-{{- with try (resources.GetRemote $url $options) -}}
-  {{- with .Err -}}
-    {{- warnf "title shortcode: failed to fetch %q: %s (%s)" $url . $position -}}
-
-  {{- else with .Value -}}
-    {{- $matches := strings.FindRESubmatch `(?is)<title[^>]*>(.*?)</title>` .Content 1 -}}
-
-    {{- if $matches -}}
-      {{- $title = index (index $matches 0) 1 | transform.Plainify | transform.HTMLUnescape | strings.TrimSpace -}}
-    {{- else -}}
-      {{- warnf "title shortcode: title tag was not found at %q (%s)" $url $position -}}
+{{/* 手動指定がなければ取得を試み、失敗時はURLを表示する */}}
+{{- $title := .Get "title" | default "" | strings.TrimSpace -}}
+{{- if not $title -}}
+  {{- $title = $url -}}
+  {{- with try (resources.GetRemote $url (dict "timeout" "10s")) -}}
+    {{- with .Value -}}
+      {{- $matches := strings.FindRESubmatch `(?is)<title[^>]*>(.*?)</title>` .Content 1 -}}
+      {{- if $matches -}}
+        {{- $title = index (index $matches 0) 1 | transform.Plainify | transform.HTMLUnescape | strings.TrimSpace | default $url -}}
+      {{- end -}}
     {{- end -}}
-
-  {{- else -}}
-    {{- warnf "title shortcode: no response from %q (%s)" $url $position -}}
   {{- end -}}
 {{- end -}}
 
