@@ -1,5 +1,5 @@
 baseURL = 'https://unionsep.dev/'
-languageCode = 'en-us'
+locale = 'en-us'
 title = 'notes'
 theme = "hermit-v2"
 
@@ -9,9 +9,9 @@ theme = "hermit-v2"
 
 [languages]
   [languages.en]
-    languageCode = 'en-US'
-    languageDirection = 'ltr'
-    languageName = 'English'
+    locale = 'en-US'
+    direction = 'ltr'
+    label = 'English'
     [languages.en.params]
       homeSubtitle = "Hope for the best, and prepare for the worst."
 
